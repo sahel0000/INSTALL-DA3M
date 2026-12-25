@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152f">
+<title>دعم DA3M | ثبّت التطبيق الآن</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#07152f;
+  --blue:#164b91;
+  --yellow:#ffca28;
+  --white:#fff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--navy);
+  color:white;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 20% 40%,#17417c,transparent 50%),
+    linear-gradient(135deg,#07152f,#091e40);
+}
+
+.glow{
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:#1464ca;
+  filter:blur(110px);
+  opacity:.35;
+  animation:glow 8s infinite alternate;
+}
+
+.glow:nth-child(2){
+  background:#ffc629;
+  left:5%;
+  bottom:0;
+  opacity:.12;
+}
+
+@keyframes glow{
+  to{transform:translate(70px,50px) scale(1.2)}
+}
+
+header{
+  height:90px;
+  padding:0 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+
+.logo-icon{
+  width:45px;
+  height:45px;
+  background:var(--yellow);
+  color:var(--navy);
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+}
+
+.logo small{
+  display:block;
+  font-size:10px;
+  color:#a9bddc;
+  font-weight:500;
+  letter-spacing:0;
+  line-height:1;
+}
+
+.nav-btn{
+  text-decoration:none;
+  color:white;
+  border:1px solid #ffffff30;
+  border-radius:30px;
+  padding:10px 23px;
+  font-size:13px;
+  transition:.3s;
+}
+
+.nav-btn:hover{
+  background:var(--yellow);
+  color:var(--navy);
+}
+
+.hero{
+  min-height:calc(100vh - 150px);
+  padding:45px 10%;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:45px;
+}
+
+.content{
+  animation:enter 1s ease both;
+}
+
+@keyframes enter{
+  from{opacity:0;transform:translateX(40px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+.tag{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 18px;
+  background:#ffffff0d;
+  border:1px solid #ffffff20;
+  border-radius:40px;
+  font-size:11px;
+  color:#c9d8f3;
+  margin-bottom:28px;
+}
+
+.dot{
+  width:8px;
+  height:8px;
+  background:#40e99a;
+  border-radius:50%;
+  box-shadow:0 0 12px #40e99a;
+}
+
+h1{
+  font-size:clamp(40px,5vw,67px);
+  line-height:1.4;
+  font-weight:900;
+}
+
+h1 span{color:var(--yellow)}
+
+.description{
+  color:#aebed7;
+  font-size:15px;
+  line-height:2;
+  max-width:530px;
+  margin-top:20px;
+}
+
+.features{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin:28px 0;
+  color:#dce7f8;
+  font-size:13px;
+}
+
+.features div{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.check{
+  color:var(--yellow);
+  font-size:17px;
+}
+
+.install-btn{
+  border:0;
+  background:var(--yellow);
+  color:var(--navy);
+  padding:16px 32px;
+  min-width:250px;
+  border-radius:15px;
+  font-family:inherit;
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 12px 35px #ffca2840;
+  transition:.3s;
+}
+
+.install-btn:hover{
+  transform:translateY(-5px);
+  box-shadow:0 18px 45px #ffca2860;
+}
+
+.install-btn:disabled{
+  opacity:.8;
+  cursor:default;
+}
+
+.note{
+  color:#94a9c9;
+  font-size:11px;
+  margin-top:13px;
+}
+
+.platforms{
+  display:flex;
+  gap:22px;
+  margin-top:25px;
+  color:#8297b8;
+  font-size:11px;
+}
+
+.platforms span{
+  border:1px solid #ffffff15;
+  padding:5px 12px;
+  border-radius:20px;
+}
+
+/* الهاتف المتحرك */
+
+.visual{
+  position:relative;
+  min-height:570px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:enterLeft 1.2s ease both;
+}
+
+@keyframes enterLeft{
+  from{opacity:0;transform:translateX(-40px)}
+  to{opacity:1;transform:translateX(0)}
+}
+
+.orbit{
+  position:absolute;
+  width:470px;
+  height:470px;
+  border:1px solid #ffffff15;
+  border-radius:50%;
+}
+
+.orbit.two{
+  width:570px;
+  height:570px;
+}
+
+.phone{
+  width:255px;
+  height:510px;
+  padding:9px;
+  border:3px solid #7488a8;
+  background:#111c2f;
+  border-radius:38px;
+  box-shadow:0 30px 100px #0009,0 0 60px #2872d933;
+  transform:rotate(5deg);
+  animation:float 5s ease-in-out infinite;
+  z-index:2;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0) rotate(5deg)}
+  50%{transform:translateY(-20px) rotate(3deg)}
+}
+
+.screen{
+  height:100%;
+  border-radius:29px;
+  background:#f6f8fc;
+  color:#122345;
+  padding:18px 14px;
+  position:relative;
+  overflow:hidden;
+}
+
+.phone-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#163c78;
+  font-size:18px;
+  font-weight:900;
+}
+
+.phone-header small{
+  font-size:9px;
+  color:#8b9ab1;
+}
+
+.welcome{margin-top:35px}
+
+.welcome small{
+  color:#e7a900;
+  font-size:9px;
+  font-weight:800;
+}
+
+.welcome h2{
+  font-size:27px;
+  line-height:1.5;
+  margin-top:8px;
+  font-weight:900;
+}
+
+.welcome p{
+  color:#8090a8;
+  font-size:10px;
+  margin-top:5px;
+}
+
+.banner{
+  margin-top:22px;
+  padding:14px 10px;
+  border-radius:13px;
+  background:#143e80;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:white;
+}
+
+.banner .emoji{font-size:27px}
+.banner strong,.banner small{display:block}
+.banner strong{font-size:10px}
+.banner small{font-size:8px;color:#c9d7f2;margin-top:5px}
+
+.screen h3{
+  margin:22px 0 12px;
+  font-size:12px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.grid div{
+  padding:12px 8px;
+  background:white;
+  border-radius:11px;
+  font-size:20px;
+  box-shadow:0 4px 15px #163d8010;
+}
+
+.grid small{
+  display:block;
+  font-size:9px;
+  font-weight:700;
+  margin-top:7px;
+}
+
+.progress{
+  margin-top:15px;
+  padding:12px;
+  border-radius:12px;
+  background:#fff2c9;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.progress strong,.progress small{display:block}
+.progress strong{font-size:10px}
+.progress small{font-size:8px;margin-top:5px}
+.progress span{font-size:23px}
+
+.bottom{
+  position:absolute;
+  bottom:10px;
+  left:0;
+  width:100%;
+  display:flex;
+  justify-content:space-around;
+  color:#55719d;
+  font-size:18px;
+}
+
+.card{
+  position:absolute;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px;
+  background:#ffffff15;
+  backdrop-filter:blur(20px);
+  border:1px solid #ffffff25;
+  border-radius:15px;
+  box-shadow:0 15px 40px #0003;
+  animation:cardFloat 4s ease-in-out infinite;
+}
+
+.card .emoji{font-size:25px}
+.card strong,.card small{display:block}
+.card strong{font-size:11px}
+.card small{font-size:9px;color:#a9bad3;margin-top:5px}
+
+.card-top{top:80px;right:-15px}
+.card-bottom{bottom:80px;left:-15px;animation-delay:1s}
+
+@keyframes cardFloat{
+  50%{transform:translateY(-12px)}
+}
+
+footer{
+  padding:22px 8%;
+  border-top:1px solid #ffffff12;
+  display:flex;
+  justify-content:space-between;
+  color:#7185a5;
+  font-size:11px;
+}
+
+.toast{
+  position:fixed;
+  z-index:10;
+  bottom:30px;
+  left:50%;
+  transform:translate(-50%,100px);
+  opacity:0;
+  background:white;
+  color:#07152f;
+  padding:15px 22px;
+  border-radius:12px;
+  font-size:13px;
+  text-align:center;
+  width:max-content;
+  max-width:90%;
+  transition:.4s;
+}
+
+.toast.show{
+  transform:translate(-50%,0);
+  opacity:1;
+}
+
+@media(max-width:900px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    padding:40px 7%;
+  }
+  .description{margin:20px auto}
+  .features{
+    max-width:480px;
+    margin:28px auto;
+    text-align:right;
+  }
+  .install-btn{margin:auto}
+  .platforms{justify-content:center}
+  .visual{min-height:580px}
+  .card-top{right:0}
+  .card-bottom{left:0}
+}
+
+@media(max-width:480px){
+  header{padding:0 5%;height:75px}
+  .logo{font-size:21px}
+  .nav-btn{padding:8px 13px;font-size:11px}
+  .hero{padding-top:30px}
+  h1{font-size:39px}
+  .tag{font-size:9px}
+  .features{font-size:11px;gap:12px}
+  .visual{transform:scale(.85);min-height:510px}
+  .card-top{right:-15px}
+  .card-bottom{left:-15px}
+  footer{flex-direction:column;gap:10px;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+  <div class="glow"></div>
+  <div class="glow"></div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">د</div>
+    <div>
+      دعم DA3M
+      <small>منصتك التعليمية</small>
+    </div>
+  </div>
+  <a href="https://expo.dev/accounts/sahel000/projects/da3m-mobile/builds/ebda100e-58a1-4f66-aa9b-fc74b44ab5f3" class="nav-btn">حمّل التطبيق ↙</a>
+</header>
+
+<main class="hero">
+
+<section class="content">
+
+  <div class="tag">
+    <span class="dot"></span>
+    رحلتك نحو التفوق تبدأ من هنا
+  </div>
+
+  <h1>
+    مستقبلك يبدأ<br>
+    بقرارك اليوم.<br>
+    <span>مع دعم DA3M.</span>
+  </h1>
+
+  <p class="description">
+    استعد لبكالوريا الجزائر بطريقة أكثر ذكاءً واحترافية.
+    تعلّم مع أفضل الأساتذة، شاهد الدروس، أنجز التمارين
+    وتابع تقدمك الدراسي، كل هذا في منصة واحدة.
+  </p>
+
+  <div class="features">
+    <div><span class="check">✓</span> أفضل الأساتذة</div>
+    <div><span class="check">✓</span> دروس بالفيديو</div>
+    <div><span class="check">✓</span> تمارين وتصحيحات</div>
+    <div><span class="check">✓</span> حصص مباشرة</div>
+  </div>
+
+  <div id="download">
+    <button class="install-btn" id="installBtn">
+      <span>↓</span>
+      <span id="buttonText">ثبّت تطبيق دعم الآن</span>
+    </button>
+
+    <p class="note" id="installNote">
+      تثبيت مجاني وسريع وآمن على جهازك
+    </p>
+  </div>
+
+  <div class="platforms">
+    <span>ANDROID</span>
+    <span>IPHONE</span>
+    <span>WINDOWS</span>
+  </div>
+
+</section>
+
+<section class="visual">
+
+  <div class="orbit"></div>
+  <div class="orbit two"></div>
+
+  <div class="card card-top">
+    <span class="emoji">📚</span>
+    <div>
+      <strong>تعلّم بذكاء</strong>
+      <small>كل يوم خطوة نحو النجاح</small>
+    </div>
+  </div>
+
+  <div class="phone">
+    <div class="screen">
+
+      <div class="phone-header">
+        <strong>✦ دعم DA3M</strong>
+        <small>● ● ●</small>
+      </div>
+
+      <div class="welcome">
+        <small>مرحباً بك في دعم</small>
+        <h2>نجاحك يبدأ<br>من هنا!</h2>
+        <p>تعلّم، تدرب، وتفوّق.</p>
+      </div>
+
+      <div class="banner">
+        <span class="emoji">🎓</span>
+        <div>
+          <strong>بكالوريا 2027</strong>
+          <small>رحلتك نحو التفوق</small>
+        </div>
+      </div>
+
+      <h3>اكتشف فضاءك التعليمي</h3>
+
+      <div class="grid">
+        <div>📖<small>الدروس</small></div>
+        <div>✍️<small>التمارين</small></div>
+        <div>🎥<small>الفيديوهات</small></div>
+        <div>👨‍🏫<small>الأساتذة</small></div>
+      </div>
+
+      <div class="progress">
+        <div>
+          <strong>واصل التقدم!</strong>
+          <small>مستقبلك يستحق الأفضل</small>
+        </div>
+        <span>🚀</span>
+      </div>
+
+      <div class="bottom">
+        <span>⌂</span>
+        <span>▤</span>
+        <span>◉</span>
+        <span>♙</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card card-bottom">
+    <span class="emoji">⭐</span>
+    <div>
+      <strong>حقق طموحك</strong>
+      <small>اجعل أحلامك حقيقة</small>
+    </div>
+  </div>
+
+</section>
+</main>
+
+<footer>
+  <span>© 2026 دعم DA3M — جميع الحقوق محفوظة</span>
+  <span>رحلتك نحو التفوق تبدأ من هنا.</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==========================================
+// DA3M — INSTALLATION & ANIMATIONS
+// ==========================================
+
+const INSTALL_URL =
+  "https://expo.dev/accounts/sahel000/projects/da3m-mobile/builds/ebda100e-58a1-4f66-aa9b-fc74b44ab5f3";
+
+const installBtn = document.getElementById("installBtn");
+const buttonText = document.getElementById("buttonText");
+const installNote = document.getElementById("installNote");
+const toast = document.getElementById("toast");
+
+// ==========================================
+// TOAST NOTIFICATIONS
+// ==========================================
+
+function showToast(message) {
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3500);
+}
+
+// ==========================================
+// CHECK IF APP IS INSTALLED
+// ==========================================
+
+function isInstalled() {
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true
+  );
+}
+
+if (isInstalled()) {
+  if (buttonText) {
+    buttonText.textContent = "التطبيق مثبت بالفعل ✓";
+  }
+
+  if (installNote) {
+    installNote.textContent = "مرحباً بك في دعم!";
+  }
+}
+
+// ==========================================
+// INSTALL BUTTON — EXPO BUILD
+// ==========================================
+
+if (installBtn) {
+  installBtn.addEventListener("click", () => {
+
+    if (isInstalled()) {
+      showToast("تطبيق دعم مثبت بالفعل على جهازك!");
+      return;
+    }
+
+    const isIOS = /iphone|ipad|ipod/i.test(
+      navigator.userAgent
+    );
+
+    if (buttonText) {
+      buttonText.textContent = "⏳ جاري فتح صفحة التحميل...";
+    }
+
+    showToast("سيتم تحويلك إلى صفحة تحميل تطبيق دعم...");
+
+    setTimeout(() => {
+      window.location.href = INSTALL_URL;
+    }, 700);
+
+  });
+}
+
+// ==========================================
+// APP INSTALLED EVENT
+// ==========================================
+
+window.addEventListener("appinstalled", () => {
+
+  if (buttonText) {
+    buttonText.textContent = "التطبيق مثبت بالفعل ✓";
+  }
+
+  if (installNote) {
+    installNote.textContent = "مرحباً بك في دعم!";
+  }
+
+  if (installBtn) {
+    installBtn.disabled = true;
+  }
+
+  showToast("تم تثبيت تطبيق دعم بنجاح!");
+
+});
+
+// ==========================================
+// ANIMATED BACKGROUND PARTICLES
+// ==========================================
+
+const bg = document.querySelector(".bg");
+
+if (bg) {
+
+  for (let i = 0; i < 40; i++) {
+
+    const particle = document.createElement("span");
+
+    const size = Math.random() * 4 + 1;
+    const opacity = Math.random() * 0.5;
+    const duration = Math.random() * 8 + 5;
+
+    particle.style.cssText = `
+      position: absolute;
+      width: ${size}px;
+      height: ${size}px;
+      background: white;
+      border-radius: 50%;
+      opacity: ${opacity};
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      pointer-events: none;
+      animation: da3mParticle ${duration}s infinite alternate ease-in-out;
+    `;
+
+    bg.appendChild(particle);
+
+  }
+
+}
+
+// ==========================================
+// PARTICLES ANIMATION CSS
+// ==========================================
+
+const style = document.createElement("style");
+
+style.textContent = `
+  @keyframes da3mParticle {
+    0% {
+      transform: translate(0, 0);
+      opacity: 0.2;
+    }
+
+    100% {
+      transform: translate(30px, -40px);
+      opacity: 0.8;
+    }
+  }
+`;
+
+document.head.appendChild(style);
+</script>
+
+</body>
+</html>
